@@ -11,8 +11,12 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-400-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-600-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-cyrillic-400-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-cyrillic-600-normal.woff2" blocking="render">
+<link rel="expect" href="#page-end" blocking="render">
 <script src="js/theme.js"></script>
-<script src="js/app.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ebc5700d-d171-4056-82da-fb46fe192afd"></script>
 </head>
 <body>
@@ -107,5 +111,7 @@
   </main>
 
 </div>
+<script src="js/app.js"></script>
+<span id="page-end" hidden></span>
 </body>
 </html>

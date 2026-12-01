@@ -11,8 +11,12 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-400-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-600-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-cyrillic-400-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-cyrillic-600-normal.woff2" blocking="render">
+<link rel="expect" href="#page-end" blocking="render">
 <script src="js/theme.js"></script>
-<script src="js/app.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ebc5700d-d171-4056-82da-fb46fe192afd"></script>
 </head>
 <body class="page-case">
@@ -52,19 +56,16 @@
       </div>
       <div class="profile-bottom">
         <p class="bio t-tag-16" data-i18n="bio">Проектирую понятные продукты: Web3, доступность, культура. Лучше всего работаю в небольших командах, где можно принимать продуктовые решения</p>
-        <a class="btn" href="https://t.me/Kate_Ge" target="_blank" rel="noopener noreferrer" data-i18n="btn_tg">написать в Telegram</a>
+        <a class="btn btn-tg" href="https://t.me/Kate_Ge" target="_blank" rel="noopener noreferrer"><svg class="tg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 4.3 4.2 10.6c-.8.3-.8 1.3 0 1.6l4.1 1.4 1.5 4.5c.3.8 1.3.9 1.8.3l2.1-2.6 3.8 2.8c.6.4 1.4.1 1.6-.6l2.6-12.4c.2-.9-.6-1.5-1.3-1.3Z"/><path d="m8.4 13.6 7.4-5.2"/></svg><span class="sr-only" data-i18n="btn_tg">написать в Telegram</span></a>
       </div>
     </section>
 
     <nav class="panel links" aria-label="Ссылки" data-i18n-aria="links_label">
       <ul class="links-row">
         <li><a class="nav-link t-link-24" href="https://drive.google.com/file/d/1fg4uXJg_R9ozg3dvVXu9_5D3tAVqgk2d/view" data-cv rel="noopener noreferrer" target="_blank" data-i18n="cv">CV</a></li>
-        <li><a class="nav-link t-link-24" href="https://www.linkedin.com/in/kate-generalova/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a class="nav-link t-link-24" href="mailto:kate.ge.dsgn@gmail.com">Email</a></li>
       </ul>
       <ul class="links-row">
-        <li><a class="nav-link t-link-24" href="https://www.behance.net/katya-generalova" target="_blank" rel="noopener noreferrer">Behance</a></li>
-        <li><a class="nav-link t-link-24" href="https://www.instagram.com/ka_te_ge/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a class="nav-link t-link-24" href="https://www.linkedin.com/in/kate-generalova/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </nav>
 
@@ -189,5 +190,7 @@
   </main>
 
 </div>
+<script src="js/app.js"></script>
+<span id="page-end" hidden></span>
 </body>
 </html>
