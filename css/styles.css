@@ -14,8 +14,8 @@
 
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 *, *::before, *::after { box-sizing: border-box; }
-h1, h2, h3, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
@@ -134,21 +134,42 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .case-role { display: flex; gap: 12px; align-items: baseline; margin-top: 36px; }
 .case-label { font: 600 16px/18px var(--font); letter-spacing: -0.02em; color: var(--color-text-primary); }
 .case-text { font: 400 16px/20px var(--font); letter-spacing: -0.02em; color: var(--color-text-secondary); }
-.case-num { font-weight: 600; color: var(--color-text-primary); }
+.case-num, .case-strong { font-weight: 600; color: var(--color-text-primary); }
 .case-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); margin-top: 56px; }
 .case-col { display: flex; flex-direction: column; gap: var(--space-4); }
 .case-copy { display: flex; flex-direction: column; gap: 0; }
 .case-copy > h3 { margin-bottom: var(--space-4); }
 .case-col .t-title-20, .case-copy .t-title-20 { color: var(--color-text-primary); }
+/* Paragraph spacing: 6px between consecutive paragraphs */
+.case-copy > p + p { margin-top: 6px; }
+.case-col > p + p { margin-top: 2px; } /* column gap is already 4px */
 .case-media { height: 318px; border-radius: var(--radius-panel); background: var(--color-bg-outer); }
 .case-media-lg { height: 455px; margin-top: 36px; }
 .case-fig { margin: 20px 0 0; }
 .case-block.case-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .case-block.case-duo .case-copy { max-width: none; }
+.case-duo-item { display: flex; flex-direction: column; gap: var(--space-20); min-width: 0; } /* text, then its picture 20px below */
+.case-duo-item .case-fig { margin: 0; }
+@media (min-width: 860px) { /* the two pictures start on one line even when the texts above have different heights */
+  .case-block.case-duo { grid-template-rows: auto auto; row-gap: var(--space-20); }
+  .case-duo-item { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-20); }
+}
 .case-fig img, .case-video { display: block; width: 100%; height: auto; border-radius: var(--radius-panel); background: var(--color-bg-outer); }
 html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
 .case-block { display: flex; flex-direction: column; gap: var(--space-20); margin-top: 40px; }
 .case-block .case-copy { max-width: 680px; }
+/* Neon Faucet case. Figma 180:841: dashed pills (icon 24, padding 12/18, gap 10) and dashed cards (padding 20/18, radius 23) */
+.case-cols-wide { gap: var(--space-12); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-12); max-width: 680px; }
+.pill { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-12) 18px; border: 1px dashed var(--color-border-default); border-radius: 100px; font: 400 16px/20px var(--font); letter-spacing: -0.02em; color: var(--color-text-secondary); }
+.pill-icon { flex-shrink: 0; color: var(--color-text-primary); }
+.pills-list { margin: 0; padding: 0; list-style: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.pills-list .pill { display: list-item; list-style: decimal inside; }
+.case-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); align-items: start; }
+.case-card { display: flex; flex-direction: column; gap: var(--space-4); padding: 20px 18px; border: 1px dashed var(--color-border-default); border-radius: 23px; }
+.case-card h4 { margin: 0; font-size: 16px; line-height: 20px; letter-spacing: -0.02em; }
+.case-media-354 { height: 354px; }
+.case-media-524 { height: 524px; }
 /* A11Y case: meta rows (role, mentors, team + timeline), part 2 heading, two images side by side */
 .case-meta { display: flex; flex-direction: column; gap: 36px; margin-top: 36px; }
 .case-meta .case-role { margin-top: 0; }
@@ -244,7 +265,11 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
   .case-media-lg { margin-top: 36px; }
   .card-pair { grid-template-columns: 1fr; }
   .card-pair .project-card { min-height: 568px; }
-  .case-block.case-duo { grid-template-columns: minmax(0, 1fr); gap: var(--space-20); }
+  .case-block.case-duo { grid-template-columns: minmax(0, 1fr); gap: 40px; } /* text, picture, then 40px to the next text */
+  .case-cols-wide { gap: 32px; }
+  .case-media-354, .case-media-524 { height: 243px; }
+  .case-cards { grid-template-columns: minmax(0, 1fr); }
+  .pill { border-radius: 24px; }
   .case-meta { gap: 24px; margin-top: 40px; }
   .case-meta .case-role { margin-top: 0; }
   .case-meta-row { flex-direction: column; row-gap: 24px; }

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-title-key="f_page_title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self' https://cloud.umami.is; font-src 'self'; connect-src https://gateway.umami.is; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Neon Faucet, Катерина Генералова</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-400-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-600-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-cyrillic-400-normal.woff2" blocking="render">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-cyrillic-600-normal.woff2" blocking="render">
+<link rel="expect" href="#page-end" blocking="render">
+<script src="js/theme.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ebc5700d-d171-4056-82da-fb46fe192afd"></script>
+</head>
+<body class="page-case">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="tint-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.9686  0 0 0 0 0.9804  0 0 0 0 1  0 0 0 1 0"/></filter></svg>
+<a class="skip-link" href="#projects" data-i18n="skip">К содержимому</a>
+
+<div class="layout">
+
+  <!-- Mobile header (hidden on desktop). Figma 73:3357 -->
+  <header class="panel mobile-head">
+    <a class="nav-link t-link-24" href="https://drive.google.com/file/d/1fg4uXJg_R9ozg3dvVXu9_5D3tAVqgk2d/view" data-cv rel="noopener noreferrer" target="_blank" data-i18n="cv">CV</a>
+    <!-- Figma 75:3471: Telegram button appears here once the profile button scrolls out of view (js/app.js) -->
+    <a class="btn btn-small head-btn" href="https://t.me/Kate_Ge" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><svg class="tg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 4.3 4.2 10.6c-.8.3-.8 1.3 0 1.6l4.1 1.4 1.5 4.5c.3.8 1.3.9 1.8.3l2.1-2.6 3.8 2.8c.6.4 1.4.1 1.6-.6l2.6-12.4c.2-.9-.6-1.5-1.3-1.3Z"/><path d="m8.4 13.6 7.4-5.2"/></svg><span class="sr-only" data-i18n="btn_tg">написать в Telegram</span></a>
+    <button class="menu-btn" type="button" aria-label="Меню" data-i18n-aria="menu" aria-expanded="false" aria-controls="mobile-menu"><img src="assets/menu.svg" width="32" height="32" alt=""></button>
+    <!-- Menu contents: same links as the desktop links panel, without CV. Layout inside is not in Figma, built from the desktop link style -->
+    <ul class="mobile-menu" id="mobile-menu" hidden>
+      <li><a class="nav-link t-link-24" href="https://www.linkedin.com/in/kate-generalova/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a class="nav-link t-link-24" href="mailto:kate.ge.dsgn@gmail.com">Email</a></li>
+      <li><a class="nav-link t-link-24" href="https://www.behance.net/katya-generalova" target="_blank" rel="noopener noreferrer">Behance</a></li>
+      <li><a class="nav-link t-link-24" href="https://www.instagram.com/ka_te_ge/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><button class="nav-link t-link-24 lang-btn" type="button" data-lang-toggle>Eng</button></li>
+      <li class="mobile-theme"><div class="theme-switch" role="group" aria-label="Тема" data-i18n-aria="theme_label">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" data-i18n-aria="theme_light"><svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false" aria-label="Тёмная тема" data-i18n-aria="theme_dark"><svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+        </div></li>
+    </ul>
+  </header>
+
+  <aside class="sidebar">
+    <section class="panel profile" aria-label="Профиль" data-i18n-aria="profile_label">
+      <!-- Click anywhere on the profile panel (photo, name, bio) to go to the home page. The Telegram button stays on top and keeps its own link. -->
+      <a class="profile-home" href="index.html" aria-label="На главную" data-i18n-aria="home_label"></a>
+      <div class="profile-top">
+        <img class="avatar" src="assets/avatar.png" width="72" height="72" alt="" data-i18n-alt="avatar">
+        <h1 class="profile-name"><span class="t-heading-32 name" data-i18n="name">Катерина Генералова, продуктовый дизайнер с бренд-бэкграундом</span> <span class="t-heading-32 subtitle" data-i18n="subtitle">13 лет в дизайне,
+3 года в продукте</span></h1>
+      </div>
+      <div class="profile-bottom">
+        <p class="bio t-tag-16" data-i18n="bio">Проектирую понятные продукты: Web3, доступность, культура. Лучше всего работаю в небольших командах, где можно принимать продуктовые решения</p>
+        <a class="btn btn-tg" href="https://t.me/Kate_Ge" target="_blank" rel="noopener noreferrer"><svg class="tg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 4.3 4.2 10.6c-.8.3-.8 1.3 0 1.6l4.1 1.4 1.5 4.5c.3.8 1.3.9 1.8.3l2.1-2.6 3.8 2.8c.6.4 1.4.1 1.6-.6l2.6-12.4c.2-.9-.6-1.5-1.3-1.3Z"/><path d="m8.4 13.6 7.4-5.2"/></svg><span class="sr-only" data-i18n="btn_tg">написать в Telegram</span></a>
+      </div>
+    </section>
+
+    <nav class="panel links" aria-label="Ссылки" data-i18n-aria="links_label">
+      <ul class="links-row">
+        <li><a class="nav-link t-link-24" href="https://drive.google.com/file/d/1fg4uXJg_R9ozg3dvVXu9_5D3tAVqgk2d/view" data-cv rel="noopener noreferrer" target="_blank" data-i18n="cv">CV</a></li>
+      </ul>
+      <ul class="links-row">
+        <li><a class="nav-link t-link-24" href="https://www.linkedin.com/in/kate-generalova/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </nav>
+
+    <!-- Figma final 2, 169:4164: language and theme sit in the bottom panel on desktop -->
+    <div class="panel settings">
+      <button class="nav-link t-link-24 lang-btn" type="button" data-lang-toggle>Eng</button>
+      <div class="theme-switch" role="group" aria-label="Тема" data-i18n-aria="theme_label">
+        <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" data-i18n-aria="theme_light"><svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+        <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false" aria-label="Тёмная тема" data-i18n-aria="theme_dark"><svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="projects" class="projects" tabindex="-1">
+    <article class="case panel">
+      <a class="case-back" href="index.html" aria-label="Назад к проектам" data-i18n-aria="back"><span class="arrow-wrap"><img class="arrow" src="assets/arrow.svg" alt="" width="57.43" height="31.12"></span></a>
+
+      <header class="case-head">
+        <div class="case-intro">
+          <h2 class="t-title-20" data-i18n="f_title">Neon Faucet</h2>
+        </div>
+      </header>
+
+      <div class="case-role"><span class="case-label" data-i18n="role_label">Моя роль</span><span class="case-text" data-i18n="role_value">Продуктовый дизайнер</span></div>
+
+      <div class="case-cols case-cols-wide">
+        <section class="case-col">
+          <h3 class="t-title-20" data-i18n="task_h">Задача</h3>
+          <p class="case-text" data-i18n="f_task">.</p>
+        </section>
+        <section class="case-col">
+          <h3 class="t-title-20" data-i18n="aud_h">Аудитория</h3>
+          <p class="case-text" data-i18n="f_aud">.</p>
+        </section>
+      </div>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_ctx_h">Контекст</h3>
+          <p class="case-text" data-i18n="f_ctx_t">.</p>
+        </div>
+      </section>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_prob_h">Проблема</h3>
+          <p class="case-text" data-i18n="f_prob_t">.</p>
+        </div>
+      </section>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_sol_h">Решение</h3>
+        </div>
+        <ul class="pills">
+          <li class="pill"><svg class="pill-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.5 14H16.51M3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V9C21 7.89543 20.1046 7 19 7L5 7C3.89543 7 3 6.10457 3 5ZM3 5C3 3.89543 3.89543 3 5 3H17M17 14C17 14.2761 16.7761 14.5 16.5 14.5C16.2239 14.5 16 14.2761 16 14C16 13.7239 16.2239 13.5 16.5 13.5C16.7761 13.5 17 13.7239 17 14Z"/></svg><span data-i18n="f_p1">.</span></li>
+          <li class="pill"><svg class="pill-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path d="M15 9L9 15"/><path d="M9 9L15 15"/></svg><span data-i18n="f_p2">.</span></li>
+          <li class="pill"><svg class="pill-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 7.27775L12 12M12 12L3.49997 7.27775M12 12L12 21.5M7.5 4.5L16.5 9.5M21 16.0586V7.94145C21 7.5988 21 7.42748 20.9495 7.27468C20.9049 7.13951 20.8318 7.01542 20.7354 6.91073C20.6263 6.7924 20.4766 6.7092 20.177 6.54279L12.777 2.43168C12.4934 2.27412 12.3516 2.19535 12.2015 2.16446C12.0685 2.13713 11.9315 2.13713 11.7986 2.16446C11.6484 2.19535 11.5066 2.27413 11.223 2.43168L3.82297 6.5428C3.52345 6.7092 3.37369 6.7924 3.26463 6.91074C3.16816 7.01543 3.09515 7.13951 3.05048 7.27468C3 7.42748 3 7.5988 3 7.94145V16.0586C3 16.4012 3 16.5725 3.05048 16.7253C3.09515 16.8605 3.16816 16.9846 3.26463 17.0893C3.37369 17.2076 3.52345 17.2908 3.82297 17.4572L11.223 21.5683C11.5066 21.7259 11.6484 21.8047 11.7986 21.8355C11.9315 21.8629 12.0685 21.8629 12.2015 21.8355C12.3516 21.8047 12.4934 21.7259 12.777 21.5683L20.177 17.4572C20.4766 17.2908 20.6263 17.2076 20.7354 17.0893C20.8318 16.9846 20.9049 16.8605 20.9495 16.7253C21 16.5725 21 16.4012 21 16.0586Z"/></svg><span data-i18n="f_p3">.</span></li>
+          <li class="pill"><svg class="pill-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61095 17.4371C2.43726 15.628 1.87979 13.4881 2.02167 11.3363C2.16356 9.18456 2.9972 7.13633 4.39827 5.49707C5.79935 3.85782 7.69278 2.71538 9.79618 2.24015C11.8996 1.76491 14.1003 1.98234 16.07 2.86"/><path d="M22 4L12 14.01L9 11.01"/></svg><span data-i18n="f_p4">.</span></li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_s1_h">.</h3>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_s1_lead">.</strong></p>
+          <p class="case-text" data-i18n="f_s1_t">.</p>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_sol">Решение:</strong> <span data-i18n="f_s1_s">.</span></p>
+        </div>
+      </section>
+      <figure class="case-fig"><video class="case-video" src="assets/faucet/wallet.mp4" width="1200" height="596" autoplay muted loop playsinline preload="metadata" aria-label="." data-i18n-aria="f_v1"></video></figure>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_s2_h">.</h3>
+          <p class="case-text" data-i18n="f_s2_t">.</p>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_sol">Решение:</strong> <span data-i18n="f_s2_s">.</span></p>
+        </div>
+      </section>
+      <figure class="case-fig case-fig-duo">
+        <img src="assets/faucet/steps.jpg" width="600" height="385" alt="." data-i18n-alt="f_i2" loading="lazy">
+        <img src="assets/faucet/status.jpg" width="600" height="385" alt="." data-i18n-alt="f_i3" loading="lazy">
+      </figure>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_s3_h">.</h3>
+          <p class="case-text" data-i18n="f_s3_t">.</p>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_sol">Решение:</strong> <span data-i18n="f_s3_s">.</span></p>
+        </div>
+      </section>
+      <figure class="case-fig"><video class="case-video" src="assets/faucet/errors.mp4" width="1280" height="708" autoplay muted loop playsinline preload="metadata" aria-label="." data-i18n-aria="f_v3"></video></figure>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_s4_h">.</h3>
+          <p class="case-text" data-i18n="f_s4_t">.</p>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_sol">Решение:</strong> <span data-i18n="f_s4_s">.</span></p>
+        </div>
+      </section>
+      <figure class="case-fig"><video class="case-video" src="assets/faucet/api-blocks.mp4" width="1200" height="686" autoplay muted loop playsinline preload="metadata" aria-label="." data-i18n-aria="f_v4"></video></figure>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_s5_h">.</h3>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_s5_lead">.</strong></p>
+          <p class="case-text" data-i18n="f_s5_t">.</p>
+          <p class="case-text"><strong class="case-strong" data-i18n="f_sol">Решение:</strong> <span data-i18n="f_s5_s">.</span></p>
+        </div>
+        <ol class="pills pills-list">
+          <li class="pill" data-i18n="f_m1">.</li>
+          <li class="pill" data-i18n="f_m2">.</li>
+          <li class="pill" data-i18n="f_m3">.</li>
+          <li class="pill" data-i18n="f_m4">.</li>
+        </ol>
+      </section>
+
+      <figure class="case-fig"><video class="case-video" src="assets/faucet/mobile.mp4" width="1200" height="800" autoplay muted loop playsinline preload="metadata" aria-label="." data-i18n-aria="f_v5"></video></figure>
+
+      <section class="case-block">
+        <div class="case-copy">
+          <h3 class="t-title-20" data-i18n="f_c_h">Выводы</h3>
+          <p class="case-text" data-i18n="f_c_t">.</p>
+        </div>
+        <ul class="case-cards">
+          <li class="case-card">
+            <h4 class="case-strong" data-i18n="f_k1_h">.</h4>
+            <p class="case-text" data-i18n="f_k1_t">.</p>
+          </li>
+          <li class="case-card">
+            <h4 class="case-strong" data-i18n="f_k2_h">.</h4>
+            <p class="case-text" data-i18n="f_k2_t">.</p>
+          </li>
+          <li class="case-card">
+            <h4 class="case-strong" data-i18n="f_k3_h">.</h4>
+            <p class="case-text" data-i18n="f_k3_t">.</p>
+          </li>
+          <li class="case-card">
+            <h4 class="case-strong" data-i18n="f_k4_h">.</h4>
+            <p class="case-text" data-i18n="f_k4_t">.</p>
+          </li>
+          <li class="case-card">
+            <h4 class="case-strong" data-i18n="f_k5_h">.</h4>
+            <p class="case-text" data-i18n="f_k5_t">.</p>
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="panel case-nav" aria-label="Другие проекты" data-i18n-aria="case_nav_label">
+      <a class="case-nav-link is-prev" href="case_a11y.html">
+        <span class="arrow-wrap"><img class="arrow" src="assets/arrow.svg" alt="" width="57.43" height="31.12"></span>
+        <span class="next-text">
+          <span class="t-desc-20 next-label" data-i18n="prev_label">Предыдущий проект</span>
+          <span class="t-title-20 next-name" data-i18n="a_title"></span>
+        </span>
+      </a>
+    </nav>
+  </main>
+
+</div>
+<script src="js/app.js"></script>
+<span id="page-end" hidden></span>
+</body>
+</html>
