@@ -213,6 +213,8 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
   .mobile-menu[hidden] { display: none; }
   .btn-small { font: 400 16px/20px var(--font); letter-spacing: -0.02em; height: auto; }
   .mobile-head.is-scrolled .head-btn { display: inline-flex; }
+  .head-btn { padding: 10px 36px; } /* icon only (paper plane), the text stays for screen readers */
+  .head-btn .tg-icon { width: 28px; height: 28px; }
   .menu-btn { display: block; width: 32px; height: 32px; }
   .menu-btn img { display: block; }
   .profile { order: 1; padding: var(--space-20); min-height: 500px; }
