@@ -88,6 +88,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .project-card.has-cover > :not(.card-cover) { position: relative; z-index: 1; }
 .project-card.has-cover .tag { color: #151617; }
 .card-cover { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Mosaics cover: the moving screen inside the still monitor (js/cover-mosaics.js sets its size and place) */
+.project-card.has-cover > .cover-screen { position: absolute; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+.project-card.has-cover > .cover-screen.is-ready { opacity: 1; }
+/* its tag now sits on the dark moving screen */
+@media (min-width: 860px) { .project-card.has-cover .cover-screen ~ .tags .tag { color: #F7FAFF; } }
 /* Dark cover (A11Y case, 1200 x 660): light text and arrow in both themes */
 .project-card.has-cover.cover-dark { aspect-ratio: 1200 / 660; --color-text-primary: #F7FAFF; --color-text-secondary: #A9ABAE; }
 .project-card.has-cover.cover-dark .tag { color: #F7FAFF; }
@@ -173,6 +178,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .case-block.case-duo .case-copy { max-width: none; }
 .case-duo-item { display: flex; flex-direction: column; gap: var(--space-20); min-width: 0; } /* text, then its picture 20px below */
 .case-duo-item .case-fig { margin: 0; }
+.case-duo-item .case-copy > p + p { margin-top: var(--space-12); } /* map block: 12px between paragraphs (user request) */
 @media (min-width: 860px) { /* the two pictures start on one line even when the texts above have different heights */
   .case-block.case-duo { grid-template-rows: auto auto; row-gap: var(--space-20); }
   .case-duo-item { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-20); }
@@ -181,6 +187,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
 .case-block { display: flex; flex-direction: column; gap: var(--space-20); margin-top: 40px; }
 .case-block .case-copy { max-width: 680px; }
+/* Project name as a link to the live site (Mosaics case). No button or outline: it presses in a little, and water-like waves
+   spread from it and dissolve. They sit under all content and stay inside the case panel.
+   Reference: 60fps.design, Atlys AI feature intro. */
+.case.has-waves { position: relative; isolation: isolate; overflow: hidden; overflow: clip; }
+.case.has-waves:not(.is-stuck) .case-back { background: transparent; }
+.case.has-waves:not(.is-stuck) .case-back::before, .case.has-waves:not(.is-stuck) .case-back::after { display: none; }
+.case-site-wrap { position: relative; align-self: flex-start; }
+.case-site { display: inline-block; animation: case-press 3.5s ease-in-out infinite; }
+.case-site { transition: transform 0.45s ease; }
+.case-site:hover, .case-site:focus-visible { animation: none; transform: scale(0.985); }
+.case-site:active { animation: none; transform: scale(0.97); }
+.case-waves { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.case-waves canvas { position: absolute; display: block; max-width: none; }
+@keyframes case-press { 0% { transform: scale(1); } 18% { transform: scale(0.945); } 44% { transform: scale(1.015); } 66%, 100% { transform: scale(1); } }
+
 /* Neon Faucet case. Figma 180:841: dashed pills (icon 24, padding 12/18, gap 10) and dashed cards (padding 20/18, radius 23) */
 .case-cols-wide { gap: var(--space-12); }
 .pills { display: flex; flex-wrap: wrap; gap: var(--space-12); max-width: 680px; }

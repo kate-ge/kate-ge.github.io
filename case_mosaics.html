@@ -80,12 +80,13 @@
   </aside>
 
   <main id="projects" class="projects" tabindex="-1">
-    <article class="case panel">
+    <article class="case panel has-waves">
       <a class="case-back" href="index.html" aria-label="Назад к проектам" data-i18n-aria="back"><span class="arrow-wrap"><img class="arrow" src="assets/arrow.svg" alt="" width="57.43" height="31.12"></span></a>
 
       <header class="case-head">
         <div class="case-intro">
-          <h2 class="t-title-20" data-i18n="m_title">Мозаики Тбилиси</h2>
+          <!-- The project name is the link to the live site; soft waves spread from the name under the page content -->
+          <h2 class="t-title-20 case-site-wrap"><span class="case-waves" aria-hidden="true"></span><a class="case-site" href="https://mosaicsoftbilisi.com/" target="_blank" rel="noopener noreferrer" data-i18n="m_title">Мозаики Тбилиси</a></h2>
           <p class="t-desc-20" data-i18n="m_desc">Двуязычный сайт и карта мозаик города.</p>
         </div>
       </header>
@@ -196,6 +197,7 @@
 
 </div>
 <script src="js/app.js"></script>
+<script src="js/case-waves.js"></script>
 <span id="page-end" hidden></span>
 </body>
 </html>
