@@ -8,7 +8,7 @@
   if (!panel) return;
   function stuck() { panel.classList.toggle("is-stuck", panel.getBoundingClientRect().top < 19.5); }
   stuck();
-  window.addEventListener("scroll", stuck, { passive: true });
+  window.addEventListener("scroll", function () { scrolledAt = performance.now(); stuck(); }, { passive: true });
   window.addEventListener("resize", stuck);
 
   var link = panel.querySelector(".case-site"), box = panel.querySelector(".case-waves");
@@ -23,7 +23,7 @@
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
   var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
   box.appendChild(canvas);
-  var W = 0, H = 0, dist = null, img = null, grain = null, side = null, warpA = null, warpB = null, raf = 0, seen = true, drawn = 0;
+  var scrolledAt = -1000, W = 0, H = 0, dist = null, img = null, grain = null, side = null, warpA = null, warpB = null, raf = 0, seen = true, drawn = 0;
 
   // exact distance transform along one line (Felzenszwalb and Huttenlocher), f and d are squared distances
   function line(f, n, d, v, z) {
@@ -155,7 +155,7 @@
     ctx.putImageData(img, 0, 0);
   }
   function tick(now) {
-    if (now - drawn > 30) { drawn = now; draw(now); }
+    if (now - drawn > 30 && now - scrolledAt > 200) { drawn = now; draw(now); }   // never while scrolling
     raf = requestAnimationFrame(tick);
   }
   function run() {
