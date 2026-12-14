@@ -311,3 +311,39 @@
   });
   mark();
 })();
+
+/* A11Y cover on the home page: place the character layer over the cover (object-fit: cover math) and turn the pupils
+   toward the cursor. The float itself is a CSS animation (off for reduced motion). */
+(function () {
+  var rig = document.querySelector(".cover-rig");
+  if (!rig) return;
+  var card = rig.parentElement;
+  var IW = 1200, IH = 660;                      // image size
+  // The pupils rest low and to the right of the eye whites, so travel is measured from the centre of the white (CX, CY),
+  // RX / RY to each side, in image pixels.
+  var CX = -4.3, CY = -3.8, RX = 6, RY = 4.5;
+  var eyes = rig.querySelectorAll(".pupil");
+  var s = 1, cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, raf = 0;
+  function place() {
+    var w = card.clientWidth, h = card.clientHeight;
+    s = Math.max(w / IW, h / IH);
+    rig.style.transform = "translate(" + (w - IW * s) / 2 + "px," + (h - IH * s) / 2 + "px) scale(" + s + ")";
+    rig.classList.add("is-ready");
+  }
+  function tick() {
+    cur.x += (goal.x - cur.x) * 0.07; cur.y += (goal.y - cur.y) * 0.07;
+    eyes.forEach(function (e) { e.style.setProperty("--px", cur.x.toFixed(2) + "px"); e.style.setProperty("--py", cur.y.toFixed(2) + "px"); });
+    raf = (Math.abs(goal.x - cur.x) > 0.01 || Math.abs(goal.y - cur.y) > 0.01) ? requestAnimationFrame(tick) : 0;
+  }
+  function look(e) {
+    var r = rig.querySelector(".blob-float").getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width * 0.51), dy = e.clientY - (r.top + r.height * 0.52);
+    var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 250);
+    goal.x = CX + dx / d * k * RX; goal.y = CY + dy / d * k * RY;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  place();
+  window.addEventListener("resize", place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(card);
+  window.addEventListener("pointermove", look, { passive: true });
+})();
