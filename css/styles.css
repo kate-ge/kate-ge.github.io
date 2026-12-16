@@ -165,6 +165,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .case-num, .case-strong { font-weight: 600; color: var(--color-text-primary); }
 .case-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); margin-top: 56px; }
 .case-col { display: flex; flex-direction: column; gap: var(--space-4); }
+.case-cols-next { margin-top: 40px; } /* second pair of columns (A11Y: problem + solution): same spacing as between blocks */
+@media (min-width: 860px) { .case-cols-next .case-col:first-child { padding-right: var(--space-20); } } /* air between two long texts, column edges stay aligned with the row above */
 .case-copy { display: flex; flex-direction: column; gap: 0; }
 .case-copy > h3 { margin-bottom: var(--space-4); }
 .case-col .t-title-20, .case-copy .t-title-20 { color: var(--color-text-primary); }
