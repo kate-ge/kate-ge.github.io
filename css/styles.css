@@ -228,6 +228,13 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
 .cmp-tag { position: absolute; top: var(--space-12); padding: 6px 12px; border-radius: 100px; background: rgba(247, 250, 255, 0.12); color: #F7FAFF; font: 400 14px/18px var(--font); pointer-events: none; }
 .cmp-tag-old { left: var(--space-12); }
 .cmp-tag-new { right: var(--space-12); }
+/* Videos next to still pictures must share one background, but browsers colour-manage video differently from images.
+   js/app.js therefore draws the frames on a canvas laid over the video (class is-drawn hides the video itself). */
+.has-video { position: relative; }
+.video-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-panel); pointer-events: none; }
+.cmp .video-canvas { border-radius: 0; }
+.cmp-old + .video-canvas { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.case-video.is-drawn { opacity: 0; }
 .case-fig-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 /* Mentor comment (Figma-style image) over the top right corner of a picture or video. Sizes are in % of the media width,
    so the comment scales with it. Half of the comment sticks out above the media: the figure reserves that space on top. */

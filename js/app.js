@@ -289,7 +289,7 @@
 (function () {
   if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".case-video").forEach(function (v) {
-    v.removeAttribute("autoplay"); v.pause(); if (!v.closest(".cmp")) v.setAttribute("controls", ""); /* the comparison slider covers its videos */
+    v.removeAttribute("autoplay"); v.pause(); if (!v.closest(".cmp, .duo-cell")) v.setAttribute("controls", ""); /* the comparison slider covers its videos */
   });
   document.querySelectorAll("video.card-cover").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.load(); }); /* the card is a link: keep the poster, no controls */
 })();
@@ -362,5 +362,44 @@ addEventListener('pageshow', () => document.querySelector('.projects')?.style.re
     var range = box.querySelector(".cmp-range");
     function set() { box.style.setProperty("--pos", range.value + "%"); }
     range.addEventListener("input", set); set();
+  });
+})();
+
+/* Neon Faucet videos: draw each frame on a canvas, so their background matches the still pictures (see styles.css).
+   Each video is calibrated on its first frame, so darker exports and browser differences both come out the same. Without the canvas
+   (reduced motion, no IntersectionObserver) the plain video stays. */
+(function () {
+  if (!window.IntersectionObserver || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  document.querySelectorAll(".has-video .case-video, .cmp .case-video").forEach(function (video) {
+    var canvas = document.createElement("canvas");
+    var ctx = canvas.getContext("2d", { alpha: false });
+    var visible = false, raf = 0, last = -1, lift = null;
+    canvas.className = "video-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    video.after(canvas);
+    canvas.hidden = true;
+    function draw() {
+      if (video.readyState < 2 || video.currentTime === last) return;
+      if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.drawImage(video, 0, 0);
+      /* Measure how far this browser's background is from the pictures' #0C111D and add the difference to every pixel */
+      if (lift === null) {
+        var px = ctx.getImageData(8, 8, 1, 1).data;
+        var diff = [12, 17, 29].map(function (v, i) { return v - px[i]; });
+        lift = [1, -1].map(function (sign) { return "rgb(" + diff.map(function (v) { return Math.max(0, sign * v); }).join(",") + ")"; });
+      }
+      /* first add what is missing, then take away what is extra */
+      ["lighter", "difference"].forEach(function (mode, i) { ctx.globalCompositeOperation = mode; ctx.fillStyle = lift[i]; ctx.fillRect(0, 0, canvas.width, canvas.height); });
+      last = video.currentTime;
+      canvas.hidden = false;
+      video.classList.add("is-drawn");
+    }
+    function tick() { draw(); raf = visible ? requestAnimationFrame(tick) : 0; }
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(tick);
+    }, { rootMargin: "200px" }).observe(video.parentElement);
+    video.addEventListener("loadeddata", draw);
   });
 })();
