@@ -102,7 +102,7 @@
       f_m4: "статус крана виден, только когда с ним что-то не так",
       f_c_h: "Выводы",
       f_c_t: "Запуска и данных не было, поэтому решения выше это только гипотезы. Вот что я бы измеряла, зачем и что менялось бы по результату",
-      f_v1: "Видео: вход по кошельку и набор токенов одним запросом", f_i2: "Три шага отправки и лимиты на главной", f_i3: "Статус по этапам: запрос принят, подтверждение в сети, токены на адресе", f_v3: "Видео: отдельные экраны для разных сбоев", f_v4: "Видео: вход по адресу, API и шаблон для GitHub Actions", f_v5: "Видео: мобильная версия для быстрого пополнения",
+      f_card_desc: "Редизайн крана тестовых токенов для разработчиков", f_tag: "Сайт", f_cmp_old: "Видео: прежний экран, один токен за запрос", f_cmp_new: "Видео: новый экран, набор токенов за один запрос", f_cmp_range: "Сравнить старый и новый экран", f_before: "Было", f_after: "Стало", f_i2: "Три шага отправки и лимиты на главной", f_i3: "Статус по этапам: запрос принят, подтверждение в сети, токены на адресе", f_v3: "Видео: отдельные экраны для разных сбоев", f_v4: "Видео: вход по адресу, API и шаблон для GitHub Actions", f_v5: "Видео: мобильная версия для быстрого пополнения",
       f_k1_h: "Доля запросов с набором токенов",
       f_k1_t: "Показывает, нужен ли набор вообще или это придуманный сценарий. Если меньше 10–15%, то убираю набор и возвращаю выбор каждого токена по отдельности",
       f_k2_h: "Время до первых токенов",
@@ -215,7 +215,7 @@
       f_m4: "the faucet status is visible only when something is wrong with it",
       f_c_h: "Takeaways",
       f_c_t: "There was no launch and no data, so the solutions above are only hypotheses. Here is what I would measure, why, and what I would change based on the result",
-      f_v1: "Video: wallet sign-in and a token bundle in one request", f_i2: "Three sending steps and the limits on the home page", f_i3: "Status by stage: request accepted, confirmation on the network, tokens at the address", f_v3: "Video: separate screens for different failures", f_v4: "Video: sign-in by address, the API and a GitHub Actions template", f_v5: "Video: the mobile version for a quick top-up",
+      f_card_desc: "A redesign of a test token faucet for developers", f_tag: "Website", f_cmp_old: "Video: the old screen, one token per request", f_cmp_new: "Video: the new screen, a token bundle in one request", f_cmp_range: "Compare the old and the new screen", f_before: "Before", f_after: "After", f_i2: "Three sending steps and the limits on the home page", f_i3: "Status by stage: request accepted, confirmation on the network, tokens at the address", f_v3: "Video: separate screens for different failures", f_v4: "Video: sign-in by address, the API and a GitHub Actions template", f_v5: "Video: the mobile version for a quick top-up",
       f_k1_h: "Share of requests with a bundle",
       f_k1_t: "Shows whether a bundle is needed at all or it is an invented scenario. If it is below 10–15%, I remove the bundle and bring back the choice of each token separately",
       f_k2_h: "Time to first tokens",
@@ -289,8 +289,9 @@
 (function () {
   if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".case-video").forEach(function (v) {
-    v.removeAttribute("autoplay"); v.pause(); v.setAttribute("controls", "");
+    v.removeAttribute("autoplay"); v.pause(); if (!v.closest(".cmp")) v.setAttribute("controls", ""); /* the comparison slider covers its videos */
   });
+  document.querySelectorAll("video.card-cover").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.load(); }); /* the card is a link: keep the poster, no controls */
 })();
 
 /* Theme switch (icons in the links block) */
@@ -346,4 +347,20 @@
   window.addEventListener("resize", place);
   if (window.ResizeObserver) new ResizeObserver(place).observe(card);
   window.addEventListener("pointermove", look, { passive: true });
+})();
+
+/* Page transition: if the page is scrolled far down, the tall content block would fly in from above, so leave it out. */
+addEventListener('pageswap', (e) => {
+  const main = document.querySelector('.projects');
+  if (e.viewTransition && main && scrollY > innerHeight / 2) main.style.viewTransitionName = 'none';
+});
+addEventListener('pageshow', () => document.querySelector('.projects')?.style.removeProperty('view-transition-name'));
+
+/* Before / after slider (Neon Faucet case): move the divider with the range input */
+(function () {
+  document.querySelectorAll(".cmp").forEach(function (box) {
+    var range = box.querySelector(".cmp-range");
+    function set() { box.style.setProperty("--pos", range.value + "%"); }
+    range.addEventListener("input", set); set();
+  });
 })();

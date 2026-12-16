@@ -121,13 +121,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   0%, 100% { translate: -3px 0; }
   50% { translate: 3px 0; }
 }
-/* TEMPORARY, while the home page has only two projects: on desktop the projects column is at least as tall as the sticky
-   sidebar, so both columns end on the same line. The cover cards grow taller than their image ratio and the image is
-   cropped at the sides (object-fit: cover). Has no effect once the cards are taller than the sidebar. Remove with the third project. */
-@media (min-width: 860px) {
-  .projects-home { display: flex; flex-direction: column; min-height: max(520px, calc(100vh - 40px)); }
-  .projects-home > .project-card { flex: 1 0 auto; width: 100%; min-width: 0; } /* grows in height only; the width stays the column width */
-}
 .card-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
 /* When the column is too narrow for two cards side by side (desktop layout, under 1100px), stack them */
 @media (min-width: 860px) and (max-width: 1099.98px) { .card-pair { grid-template-columns: minmax(0, 1fr); } }
@@ -223,6 +216,20 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
 .case-h-sub { color: var(--color-text-secondary); }
 .case-sub { margin: var(--space-20) 0 var(--space-4); }
 .case-block-tight { margin-top: 24px; }
+/* Before / after: two looping videos of one size, the old one is clipped at the divider (--pos, set by js/app.js).
+   A transparent range input on top does the dragging, so touch and keyboard work too. */
+.cmp { position: relative; overflow: hidden; border-radius: var(--radius-panel); --pos: 50%; }
+.cmp .case-video { border-radius: 0; }
+.cmp-old { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.cmp-range::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 2000px; }
+.cmp-range::-moz-range-thumb { width: 2px; height: 2000px; border: 0; }
+.cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #F7FAFF; pointer-events: none; }
+.cmp-handle { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; transform: translate(-50%, -50%); background: #F7FAFF; color: #151617; }
+.cmp-range:focus-visible ~ .cmp-line .cmp-handle { outline: 2px solid #F7FAFF; outline-offset: 3px; }
+.cmp-tag { position: absolute; top: var(--space-12); padding: 6px 12px; border-radius: 100px; background: rgba(247, 250, 255, 0.12); color: #F7FAFF; font: 400 14px/18px var(--font); pointer-events: none; }
+.cmp-tag-old { left: var(--space-12); }
+.cmp-tag-new { right: var(--space-12); }
 .case-fig-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 /* Mentor comment (Figma-style image) over the top right corner of a picture or video. Sizes are in % of the media width,
    so the comment scales with it. Half of the comment sticks out above the media: the figure reserves that space on top. */
@@ -320,6 +327,7 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
   .case-meta .case-role { margin-top: 0; }
   .case-meta-row { flex-direction: column; row-gap: 24px; }
   .case-fig-duo { grid-template-columns: minmax(0, 1fr); }
+  .cmp .cmp-new { aspect-ratio: 4 / 3; height: auto; object-fit: cover; } /* crop the empty sides so the screens stay legible */
   .case-fig.has-comment { --cw: 36%; }
 }
 
@@ -328,12 +336,11 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
 }
 
 /* Smooth open/close of a case (desktop and tablet). The home page and the case page are separate files, so the browser
-   animates between them. One sequence, in both directions:
-     1. 0.00 to 0.30 s: the old texts of the left panels fade out (the panels keep their size);
-     2. 0.30 to 0.80 s: the panels and the content area change size, the photo, CV, language and theme switch ride along;
-     3. 0.80 to 1.20 s: the new texts fade in (LinkedIn, the Telegram label or the plane icon).
-   Only one layer is drawn at a time, so colours are never mixed (two overlapping snapshots made the panels lighter).
+   animates between them. Everything runs together in one movement: the panels and the content
+   area change size while the old texts and content dissolve and the new ones appear.
+   Panels have a solid fill under the two snapshots, so their colour stays the same during the crossfade.
    Snapshots are cropped, never scaled. Browsers without support (for example Firefox) switch pages as before.
+   The page being opened sets the speed: a case opens in 0.95 s, the home page comes back in 0.42 s.
    Mobile and reduced-motion users get no transition. */
 @keyframes vt-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } to { opacity: 1; } }
@@ -352,8 +359,15 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
   .settings .theme-switch { view-transition-name: vt-theme; }
   .projects { view-transition-name: vt-main; }
 
-  /* size and position change in the middle step */
-  ::view-transition-group(*) { animation-duration: 0.5s; animation-delay: 0.3s; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  /* closing a case (the home page is the new document) is quick, opening one is unhurried */
+  :root { --vt-move: 0.42s; --vt-out: 0.24s; --vt-in: 0.32s; --vt-in-delay: 0.08s; }
+  :root:has(.page-case) { --vt-move: 0.95s; --vt-out: 0.5s; --vt-in: 0.72s; --vt-in-delay: 0.2s; }
+
+  /* size and position: one soft ease for every block */
+  ::view-transition-group(*) { animation-duration: var(--vt-move); animation-fill-mode: both; animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1); }
+  /* a case is several screens tall: without this its block would stretch from one screen to thousands of pixels,
+     with the bottom edge racing off the window. Only the width and position change. */
+  ::view-transition-group(vt-main) { height: 100vh !important; }
   ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; width: 100%; height: 100%; object-fit: none; object-position: left top; }
 
   /* panels: solid fill and 24px corners under the fading texts */
@@ -362,13 +376,13 @@ html[lang="ru"] .m-en, html[lang="en"] .m-ru { display: none; }
   ::view-transition-image-pair(vt-avatar) { overflow: hidden; border-radius: 50%; }
   ::view-transition-image-pair(vt-main) { overflow: hidden; border-radius: var(--radius-panel); } /* no fill: the gaps between panels stay the page background */
 
-  /* texts: the old ones fade out first, the new ones fade in last */
-  ::view-transition-old(vt-profile), ::view-transition-old(vt-links), ::view-transition-old(vt-settings), ::view-transition-old(vt-btn), ::view-transition-old(vt-li) { animation: vt-out 0.3s ease-in-out both; }
-  ::view-transition-new(vt-profile), ::view-transition-new(vt-links), ::view-transition-new(vt-settings), ::view-transition-new(vt-btn), ::view-transition-new(vt-li) { animation: vt-in 0.4s ease-in-out 0.8s both; }
+  /* texts and content dissolve while the blocks move */
+  ::view-transition-old(vt-profile), ::view-transition-old(vt-links), ::view-transition-old(vt-settings), ::view-transition-old(vt-btn), ::view-transition-old(vt-li), ::view-transition-old(vt-main) { animation: vt-out var(--vt-out) cubic-bezier(0.4, 0, 0.6, 1) both; }
+  ::view-transition-new(vt-profile), ::view-transition-new(vt-links), ::view-transition-new(vt-settings), ::view-transition-new(vt-btn), ::view-transition-new(vt-li), ::view-transition-new(vt-main) { animation: vt-in var(--vt-in) cubic-bezier(0.4, 0, 0.6, 1) var(--vt-in-delay) both; }
 
   /* parts that stay: only the new snapshot is drawn, it simply moves with its group */
-  ::view-transition-old(vt-avatar), ::view-transition-old(vt-cv), ::view-transition-old(vt-lang), ::view-transition-old(vt-theme), ::view-transition-old(vt-main) { display: none; }
-  ::view-transition-new(vt-avatar), ::view-transition-new(vt-cv), ::view-transition-new(vt-lang), ::view-transition-new(vt-theme), ::view-transition-new(vt-main) { animation: none; opacity: 1; }
+  ::view-transition-old(vt-avatar), ::view-transition-old(vt-cv), ::view-transition-old(vt-lang), ::view-transition-old(vt-theme) { display: none; }
+  ::view-transition-new(vt-avatar), ::view-transition-new(vt-cv), ::view-transition-new(vt-lang), ::view-transition-new(vt-theme) { animation: none; opacity: 1; }
 
   /* the rest of the page (page background only): no crossfade, so no colours get mixed */
   ::view-transition-group(root) { animation: none; }
